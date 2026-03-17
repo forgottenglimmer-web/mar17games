@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2Eso Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Main Game Area -->
+        <div id="game-container">
+            <!-- Start Screen -->
+            <div id="start-screen" class="screen active">
+                <div class="logo">🎮</div>
+                <h1>2Eso Game</h1>
+                <p class="subtitle">English Challenge Edition!</p>
+                <div class="menu-buttons">
+                    <button class="btn btn-primary btn-large" onclick="startGame(1)">Part 1: Vocabulary Guessing
+                        Game</button>
+                    <button class="btn btn-primary btn-large" onclick="startGame(2)">Part 2: The Past Tense Quiz
+                        Bee</button>
+                    <button class="btn btn-primary btn-large" onclick="startGame(3)">Part 3: Sentence Builder</button>
+                </div>
+            </div>
+
+            <!-- Part 1: Vocabulary -->
+            <div id="part1-screen" class="screen">
+                <div class="header">
+                    <h2>Part 1: Vocabulary</h2>
+                    <span class="progress" id="p1-progress">1 / 20</span>
+                </div>
+                <div class="question-card">
+                    <p class="instruction">Read the definition and groups write the correct letter on their board!</p>
+                    <h3 id="p1-question" class="question-text"></h3>
+                    <div id="p1-options" class="options-grid"></div>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-secondary" onclick="showAnswer(1)" id="p1-show-btn">Show Answer</button>
+                    <button class="btn btn-primary" onclick="nextQuestion(1)" id="p1-next-btn">Next Question <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                    <button class="btn btn-danger" onclick="backToMenu()">End Part</button>
+                </div>
+            </div>
+
+            <!-- Part 2: Past Tense -->
+            <div id="part2-screen" class="screen">
+                <div class="header">
+                    <h2>Part 2: Past Tense</h2>
+                    <span class="progress" id="p2-progress">1 / 30</span>
+                </div>
+                <div class="question-card center-card">
+                    <p class="instruction">Groups must write the correct Past Simple form!</p>
+                    <h1 id="p2-verb" class="verb-text"></h1>
+                    <div id="p2-answer-box" class="answer-reveal hidden">
+                        <span class="label">Past Tense:</span>
+                        <h2 id="p2-answer" class="correct-text"></h2>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-secondary" onclick="showAnswer(2)" id="p2-show-btn">Reveal Answer</button>
+                    <button class="btn btn-primary" onclick="nextQuestion(2)" id="p2-next-btn">Next Word <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                    <button class="btn btn-danger" onclick="backToMenu()">End Part</button>
+                </div>
+            </div>
+
+            <!-- Part 3: Sentence Builder -->
+            <div id="part3-screen" class="screen">
+                <div class="header">
+                    <h2>Part 3: Sentence Builder</h2>
+                    <span class="progress" id="p3-progress">1 / 10</span>
+                </div>
+                <div class="question-card">
+                    <p class="instruction">Click the words in the correct order to form a sentence!</p>
+
+                    <div class="workspace">
+                        <div id="p3-constructed" class="constructed-sentence empty">
+                            <!-- Answer drops here -->
+                        </div>
+                    </div>
+
+                    <div id="p3-words" class="word-bank">
+                        <!-- Words to click -->
+                    </div>
+
+                    <div id="p3-result-msg" class="result-msg hidden"></div>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-warning" onclick="resetSentence()">Reset</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(3)" id="p3-show-btn">Show Answer</button>
+                    <button class="btn btn-primary" onclick="nextQuestion(3)" id="p3-next-btn">Next Sentence <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                    <button class="btn btn-danger" onclick="backToMenu()">End Part</button>
+                </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="result-screen" class="screen">
+                <div class="logo">🏆</div>
+                <h1>Part Completed!</h1>
+                <p class="subtitle">Great job everyone!</p>
+                <button class="btn btn-primary btn-large mt-4" onclick="backToMenu()">Back to Menu</button>
+            </div>
+        </div>
+
+        <!-- Sticky Scoreboard -->
+        <div id="scoreboard-container">
+            <h3 class="scoreboard-title"><i class="fa-solid fa-star"></i> Team Scores <i class="fa-solid fa-star"></i>
+            </h3>
+            <div class="teams-wrapper">
+                <div class="team-card team-1">
+                    <input type="text" class="team-name" value="Group 1" spellcheck="false" />
+                    <div class="score-controls">
+                        <button onclick="updateScore('team1', -1)"><i class="fa-solid fa-minus"></i></button>
+                        <input type="number" id="score-team1" class="score-display" value="0"
+                            onchange="manualScoreUpdate('team1')" />
+                        <button onclick="updateScore('team1', 1)"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+                <div class="team-card team-2">
+                    <input type="text" class="team-name" value="Group 2" spellcheck="false" />
+                    <div class="score-controls">
+                        <button onclick="updateScore('team2', -1)"><i class="fa-solid fa-minus"></i></button>
+                        <input type="number" id="score-team2" class="score-display" value="0"
+                            onchange="manualScoreUpdate('team2')" />
+                        <button onclick="updateScore('team2', 1)"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+                <div class="team-card team-3">
+                    <input type="text" class="team-name" value="Group 3" spellcheck="false" />
+                    <div class="score-controls">
+                        <button onclick="updateScore('team3', -1)"><i class="fa-solid fa-minus"></i></button>
+                        <input type="number" id="score-team3" class="score-display" value="0"
+                            onchange="manualScoreUpdate('team3')" />
+                        <button onclick="updateScore('team3', 1)"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+                <div class="team-card team-4">
+                    <input type="text" class="team-name" value="Group 4" spellcheck="false" />
+                    <div class="score-controls">
+                        <button onclick="updateScore('team4', -1)"><i class="fa-solid fa-minus"></i></button>
+                        <input type="number" id="score-team4" class="score-display" value="0"
+                            onchange="manualScoreUpdate('team4')" />
+                        <button onclick="updateScore('team4', 1)"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
